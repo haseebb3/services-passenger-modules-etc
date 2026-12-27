@@ -1,0 +1,52 @@
+
+
+input {
+  font-size: 30px;
+  color: black;
+  font-weight: bolder;
+}
+
+li {
+  position: relative;
+}
+
+.form-group::before {
+  position: absolute;
+  content: "";
+  top: 35px;
+  left: 7px;
+  z-index: 15;
+  width: 17px;
+  height: 17px;
+  background-color: red;
+  border-radius: 50%;
+
+  
+}
+.form-group.checkedIn::before {
+  position: absolute;
+  content: "";
+  top: 35px;
+  left: 7px;
+  z-index: 15;
+  width: 17px;
+  height: 17px;
+  background-color: yellowgreen;
+  border-radius: 50%;
+}
+
+.form-group.editing::before{
+    display: none;
+}
+
+
+
+
+.hideControl input:disabled{
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding-left: 10px;
+  color: #212529;
+  cursor: default;
+}

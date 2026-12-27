@@ -1,0 +1,33 @@
+
+    <div class="card">
+        <div class="card-header bg-dark text-white text-center">
+            <h1>Passengers Details</h1>
+        </div>
+        <div class="card-body">
+            <ul class="list-group">
+                <li class="list-group-item mb-4 shadow" *ngFor="let pass of passArr; index as i">
+                    
+                        <div class="form-group hideControl" [ngClass]="{'checkedIn' : pass.checkedIn,'editing' : i === editIndex}">
+                            <input #name  class="form-control " type="text" [disabled]="editIndex !== i" [value]="pass.fullname">
+                        </div>
+                    <h3 class="text-primary">CheckIn Date : {{pass.checkInDate ? (pass.checkInDate | date) :"Not checkedIn"}}</h3>
+
+                    <h3>Children : {{pass.children?.length}}</h3>
+
+                    <button
+                    type="button"
+                    *ngIf="!isInEditMode"
+                    (click)="onEdit(i)"
+                     mat-raised-button color="primary" class="mr-3">Edit</button>
+                    <button
+                    type="button"
+                    *ngIf="isInEditMode"
+                    (click)="onUpdate(pass)"
+                     mat-raised-button color="warn" class="mr-3">Done</button>
+                    <button
+                    (click)="onRemove(pass.id)"
+                     mat-raised-button color="accent">Remove</button>
+                </li>
+            </ul>
+        </div>
+    </div>
